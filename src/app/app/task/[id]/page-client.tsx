@@ -8,7 +8,6 @@ import { deleteTask } from "@/lib/services/task-service";
 import { formatDateToString } from "@/components/utils";
 import {
   BellRing,
-  CalendarClock,
   CalendarDays,
   ClockFading,
   Grid2x2Plus,
@@ -17,7 +16,6 @@ import {
   Send,
   UserCheck,
 } from "lucide-react";
-import { format } from "date-fns";
 import { fetchTask } from "./data";
 import PageHeader from "@/components/page-header/page-header";
 import MainContentWrapper from "@/components/main-content-wrapper";
@@ -95,18 +93,16 @@ export default function PageClient({ taskId }: { taskId: string }) {
               </>
             )}
 
-            {(data.task.confirmBy || data.task.confirmByDate) && (
+            {data.task.confirmBy && (
               <>
                 <SectionHeading>Confirmation</SectionHeading>
-                {data.task.confirmBy && (
-                  <InfoRow icon={UserCheck}>
-                    Confirm By - {data.task.confirmBy}
-                  </InfoRow>
-                )}
+                <InfoRow icon={UserCheck}>
+                  Confirm By - {data.task.confirmBy}
+                </InfoRow>
                 {data.task.confirmByDate && (
-                  <InfoRow icon={CalendarClock}>
+                  <InfoRow icon={CalendarDays}>
                     Confirm By Date -{" "}
-                    {format(data.task.confirmByDate, "dd-MMM-yyyy HH:mm")}
+                    {formatDateToString(data.task.confirmByDate)}
                   </InfoRow>
                 )}
               </>

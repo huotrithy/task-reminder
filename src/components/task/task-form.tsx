@@ -293,87 +293,59 @@ export function TaskForm(props: TaskFormProps) {
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="confirmByDate"
-              render={({ field }) => (
-                <FormItem className="flex flex-col">
-                  <FormLabel>Confirm By Date</FormLabel>
-                  <div className="flex flex-col md:flex-row gap-2">
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button
-                            variant={"outline"}
-                            className={cn(
-                              "md:w-1/2 pl-3 text-left font-normal",
-                              !field.value && "text-muted-foreground"
-                            )}
-                          >
-                            {field.value ? (
-                              format(field.value, "PPP")
-                            ) : (
-                              <span>Pick confirm date (Optional)</span>
-                            )}
-                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={field.value ?? undefined}
-                          onSelect={(day) => {
-                            if (!day) {
-                              field.onChange(null);
-                              return;
-                            }
-                            // Keep the previously chosen time when changing the day
-                            const next = new Date(day);
-                            if (field.value) {
-                              next.setHours(
-                                field.value.getHours(),
-                                field.value.getMinutes(),
-                                0,
-                                0
-                              );
-                            }
-                            field.onChange(next);
-                          }}
-                          captionLayout="dropdown"
-                          startMonth={new Date(2000, 0)}
-                          endMonth={new Date(2100, 0)}
-                        />
-                      </PopoverContent>
-                    </Popover>
-                    <Input
-                      type="time"
-                      className="text-sm md:w-32"
-                      value={field.value ? format(field.value, "HH:mm") : ""}
-                      onChange={(e) => {
-                        const [h, m] = e.target.value.split(":").map(Number);
-                        if (Number.isNaN(h) || Number.isNaN(m)) return;
-                        const next = field.value
-                          ? new Date(field.value)
-                          : new Date();
-                        next.setHours(h, m, 0, 0);
-                        field.onChange(next);
-                      }}
-                    />
-                    {field.value && (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => field.onChange(null)}
-                      >
-                        Clear
-                      </Button>
-                    )}
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {hasConfirmBy && (
+              <FormField
+                control={form.control}
+                name="confirmByDate"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Confirm By Date</FormLabel>
+                    <div className="flex flex-row gap-2">
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant={"outline"}
+                              className={cn(
+                                "flex-1 md:flex-none md:w-1/2 pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground"
+                              )}
+                            >
+                              {field.value ? (
+                                format(field.value, "PPP")
+                              ) : (
+                                <span>Pick confirm date (Optional)</span>
+                              )}
+                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value ?? undefined}
+                            onSelect={(day) => field.onChange(day ?? null)}
+                            captionLayout="dropdown"
+                            startMonth={new Date(2000, 0)}
+                            endMonth={new Date(2100, 0)}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      {field.value && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          onClick={() => field.onChange(null)}
+                        >
+                          Clear
+                        </Button>
+                      )}
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
 
             <FormField
               name="isToSend"
