@@ -64,6 +64,8 @@ async function createTask(taskData: UpsertTaskInputs) {
       categoryId: taskData.categoryId,
       reminderDeadline: taskData.reminderDeadline,
       reminderPeriodDay: taskData.reminderPeriodDay,
+      confirmBy: taskData.confirmBy || null,
+      confirmByDate: taskData.confirmByDate ?? null,
     },
   });
   return createdTask;
@@ -89,6 +91,8 @@ async function updateTask(
       categoryId: taskData.categoryId,
       reminderDeadline: taskData.reminderDeadline,
       reminderPeriodDay: taskData.reminderPeriodDay,
+      confirmBy: taskData.confirmBy || null,
+      confirmByDate: taskData.confirmByDate ?? null,
     },
   });
 

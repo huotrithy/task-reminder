@@ -15,11 +15,21 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Generate prisma
-RUN npx prisma generate
+# Pin the CLI to the @prisma/client version (an unpinned npx would fetch Prisma 7)
+RUN npx --yes prisma@6.9.0 generate
 
 RUN npm run build
 
+# One-shot image that applies pending Prisma migrations, then exits
+# Build/run with: docker compose run --rm migrate  (or let `app` depend on it)
+FROM base AS migrate
+WORKDIR /app
+RUN npm install --no-save --no-package-lock prisma@6.9.0
+COPY prisma ./prisma
+CMD ["npx", "prisma", "migrate", "deploy"]
+
 # Production image, copy all the files and run next
+# (kept as the last stage so a plain `docker build` still produces the app image)
 FROM base AS runner
 WORKDIR /app
 

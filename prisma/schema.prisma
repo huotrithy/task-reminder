@@ -46,6 +46,9 @@ model Task {
     reminderDeadline DateTime? @map(name: "reminder_deadline")
     reminderPeriodDay Int? @map(name: "reminder_period_day")
 
+    confirmBy     String?   @map(name: "confirm_by")
+    confirmByDate DateTime? @map(name: "confirm_by_date")
+
     createdAt  DateTime  @default(now()) @map(name: "created_at")
     updatedAt  DateTime  @updatedAt @map(name: "updated_at")
     Category   Category? @relation(fields: [categoryId], references: [id], onUpdate: Cascade)
