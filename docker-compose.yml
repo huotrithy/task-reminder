@@ -1,10 +1,28 @@
 services:
+  # Applies pending Prisma migrations, then exits. `app` waits for it to succeed.
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrate
+    container_name: task_reminder_migrate
+    image: ghcr.io/huotrithy/task_reminder_migrate:v1.1.0
+    env_file:
+      - .env.production
+    restart: "no"
+    networks:
+      - postgresql_database_network
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
+      target: runner
     container_name: task_reminder_app
-    image: ghcr.io/huotrithy/task_reminder_app:v1.0.1
+    image: ghcr.io/huotrithy/task_reminder_app:v1.1.0
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     environment:
       - NODE_ENV=production
       - PORT=3000
@@ -18,7 +36,7 @@ services:
       timeout: 30s
       retries: 3
       start_period: 60s
-    
+
     restart: unless-stopped
     networks:
       - postgresql_database_network

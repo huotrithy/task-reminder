@@ -20,6 +20,9 @@ export const upsertTaskSchema = z
       })
       .nullish(),
 
+    confirmBy: z.string().trim().max(255).nullish(),
+    confirmByDate: z.date().nullish(),
+
     categoryId: z.cuid().min(1, { message: "Invalid Category" }),
   })
   .check((ctx) => {
