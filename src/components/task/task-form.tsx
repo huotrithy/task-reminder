@@ -106,6 +106,12 @@ export function TaskForm(props: TaskFormProps) {
         formInput.reminderDeadline = null;
       }
 
+      // Confirm date only makes sense when someone is set to confirm
+      if (!formInput.confirmBy?.trim()) {
+        formInput.confirmBy = null;
+        formInput.confirmByDate = null;
+      }
+
       let response;
       if (props.task) {
         response = await updateTask(formInput, props.task.id);
@@ -135,6 +141,7 @@ export function TaskForm(props: TaskFormProps) {
   };
 
   const isToSend = form.watch("isToSend");
+  const hasConfirmBy = !!form.watch("confirmBy")?.trim();
 
   useEffect(() => {
     if (props.open) {
