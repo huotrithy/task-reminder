@@ -65,7 +65,7 @@ async function createTask(taskData: UpsertTaskInputs) {
       reminderDeadline: taskData.reminderDeadline,
       reminderPeriodDay: taskData.reminderPeriodDay,
       confirmBy: taskData.confirmBy || null,
-      confirmByDate: taskData.confirmBy ? taskData.confirmByDate ?? null : null,
+      confirmByDate: taskData.confirmByDate ?? null,
     },
   });
   return createdTask;
@@ -92,7 +92,7 @@ async function updateTask(
       reminderDeadline: taskData.reminderDeadline,
       reminderPeriodDay: taskData.reminderPeriodDay,
       confirmBy: taskData.confirmBy || null,
-      confirmByDate: taskData.confirmBy ? taskData.confirmByDate ?? null : null,
+      confirmByDate: taskData.confirmByDate ?? null,
     },
   });
 
